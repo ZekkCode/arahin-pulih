@@ -1,6 +1,6 @@
 """Skrip yang dijalankan DI KAGGLE (bukan di laptop). Dikirim sebagai code_file notebook script.
 
-Isi dataset pekerjaan (privat): video.<ext>, kode.zip (src/restore_studio), job.json.
+Isi dataset pekerjaan (privat): video.<ext>, kode.zip (src/arahin_pulih), job.json.
 Hasil di /kaggle/working: hasil.mp4, status-pekerjaan.json, laporan-kaggle.md, log-kaggle.txt.
 CATATAN: belum pernah dijalankan sungguhan di Kaggle sampai pemilik mengisi .env dan menyetujui
 run pertama. Bagian pemasangan onnxruntime-gpu dan ffmpeg adalah yang paling mungkin perlu disesuaikan.
@@ -77,11 +77,11 @@ def main():
     kode = "/tmp/rs-kode"
     with zipfile.ZipFile(os.path.join(masuk, "kode.zip")) as z:
         z.extractall(kode)
-    env = dict(os.environ, PYTHONPATH=os.path.join(kode, "src"), RESTORE_STUDIO_ROOT=kode,
-               RESTORE_STUDIO_MEDIA="/tmp/rs-media", RESTORE_STUDIO_MODELS="/tmp/rs-model",
+    env = dict(os.environ, PYTHONPATH=os.path.join(kode, "src"), ARAHIN_PULIH_ROOT=kode,
+               ARAHIN_PULIH_MEDIA="/tmp/rs-media", ARAHIN_PULIH_MODELS="/tmp/rs-model",
                PYTHONUNBUFFERED="1")
     video = os.path.join(masuk, job["file_video"])
-    cmd = [sys.executable, "-m", "restore_studio", "jalankan", video, "--preset", job["preset_nama"],
+    cmd = [sys.executable, "-m", "arahin_pulih", "jalankan", video, "--preset", job["preset_nama"],
            "--mesin", "cuda", "--ffmpeg", "cpu", "--cloud", "--ya", "--keluaran", os.path.join(KERJA, "hasil.mp4")]
     if job.get("mulai") is not None:
         cmd += ["--mulai", str(job["mulai"])]

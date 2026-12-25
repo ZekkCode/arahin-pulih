@@ -1,6 +1,6 @@
 # Restore Studio — design decisions (grilling session log)
 
-Status: **design approved (R4-1)**; phase 1 implementation in progress in `src/restore_studio/`.
+Status: **design approved (R4-1)**; phase 1 implementation in progress in `src/arahin_pulih/` (originally `src/restore_studio/`).
 
 Last updated: 2026-12-25 (rounds 1–4 answered, benchmarks measured).
 
@@ -22,7 +22,7 @@ Last updated: 2026-12-25 (rounds 1–4 answered, benchmarks measured).
 | git / GitHub CLI | git 2.56, `gh` logged in as `ZekkCode` | `gh auth status` |
 | DDColor speed on CPU (256 px, while another job ran) | ~7 s / keyframe | measured |
 | Full CPU pipeline speed | ~1.1–1.4 fps (774×576 → 1452×1080) | measured (Batavia, 9344 frames, 1 h 52 min colour stage) |
-| DDColor @256 per keyframe (idle-ish machine) | CPU 3.39 s, DirectML 1.84 s | `restore_studio benchmark`, 2026-12-25 |
+| DDColor @256 per keyframe (idle-ish machine) | CPU 3.39 s, DirectML 1.84 s | `arahin_pulih benchmark`, 2026-12-25 |
 | Colour stage on 90 real frames (keyframe every 8) | CPU 0.75 fps, DirectML 2.66 fps | profile script, 2026-12-25 |
 | **DirectML stability** | **unstable**: `887A0006` "GPU will not respond" in 3 of 6 runs while other apps used the GPU. No display-driver reset event (4101) in the System log. → default colour engine stays **cpu**; DirectML is opt-in/experimental with automatic session rebuild and CPU fallback. | 2026-12-25 |
 | ffmpeg denoise (nlmeans s=3.5 + deflicker), 774×576 | CPU 3.89 fps vs GPU (`nlmeans_opencl`) 3.09 fps | benchmark |
@@ -50,7 +50,7 @@ Last updated: 2026-12-25 (rounds 1–4 answered, benchmarks measured).
 | Q5 | Autonomy | Automatic for safe actions (throttle, pause, pick local device). **Ask first** for: using Kaggle GPU quota, uploading a video, deleting anything. Ask once at job start. |
 | Q6/Q14 | Kaggle data retention | Upload as **private** dataset; **auto-delete from Kaggle** after the result is downloaded; always keep the local copy (owner publishes later). Models stored once as a private Kaggle dataset. |
 | Q7/Q17 | Secrets | Kaggle API credentials in project `.env` (gitignored). Commit only `.env.example` documenting each variable and how to obtain it. Never print secret values in logs/GUI. Keep `.gitignore` focused on what matters (secrets, media, models, work dirs). |
-| Q8/Q16 | Version control | git + **private** GitHub repo `restore-studio` under `ZekkCode`. |
+| Q8/Q16 | Version control | git + **private** GitHub repo `arahin-pulih` (created as `restore-studio`, renamed 2026-12-25) under `ZekkCode`. |
 | Q9 | Agent docs | `AGENTS.md` (source of truth, English rules), `CLAUDE.md` pointing to it, `docs/` (decisions/ADR), plus context and security docs. User-facing docs in Indonesian. |
 | Q10 | GUI form | Local web UI first (localhost only). Same UI opened two ways: in a browser and in a desktop app window. |
 | Q11 | Generative features | Opt-in per job, outputs labelled. Watermark area: manual box in GUI; automatic detection only if feasible (optional). Face restoration: owner asked for "replace with that person's real face if possible" → **open, see Q18**. |
@@ -83,7 +83,7 @@ Last updated: 2026-12-25 (rounds 1–4 answered, benchmarks measured).
 
 | # | Topic | Decision |
 |---|---|---|
-| R5-1 | Product name | Owner renamed the product to **Arahin Pulih** (2026-12-25). Internal identifiers (`restore_studio`, `RESTORE_STUDIO_*`, repo `restore-studio`) unchanged for now. |
+| R5-1 | Product name | Owner renamed the product to **Arahin Pulih** (2026-12-25). Same day the owner also asked to rename the internals: package `arahin_pulih`, env `ARAHIN_PULIH_*`, repo `arahin-pulih`. Old test jobs were moved to the Recycle Bin first. |
 | R5-2 | GUI architecture | stdlib `ThreadingHTTPServer` on 127.0.0.1 + static `public/`; per-session token for every POST/PUT, Host check, strict CSP. Jobs run as separate processes; GUI reads `status.json`. Manual pause = `jeda.flag` file read by the guard. Desktop window via pywebview 6.2.1 (fallback: Edge `--app`, then browser). |
 | R5-3 | GUI design | "Light table" direction, film-strip progress as the single bold element. See `docs/desain-gui.md`. |
 

@@ -22,7 +22,7 @@
 
 ## Downloads
 
-- Only models listed in `src/restore_studio/model.py`, from their official source, verified by
+- Only models listed in `src/arahin_pulih/model.py`, from their official source, verified by
   size + CRC32. The tool shows source, size and licence and asks before the first download.
 - Current list: DDColor ONNX (Apache-2.0), from the facefusion-assets GitHub release.
 

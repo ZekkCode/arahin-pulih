@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from restore_studio import konfigurasi
-from restore_studio.langkah import judul
-from restore_studio.mesin import ffmpeg as ff
+from arahin_pulih import konfigurasi
+from arahin_pulih.langkah import judul
+from arahin_pulih.mesin import ffmpeg as ff
 
 ROOT = Path(__file__).resolve().parents[1]
 

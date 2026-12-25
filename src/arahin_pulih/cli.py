@@ -1,12 +1,12 @@
 """Perintah terminal Arahin Pulih.
 
 Contoh:
-  python -m restore_studio jalankan "video.mp4"
-  python -m restore_studio jalankan "video.mp4" --branding imp --mesin directml --ffmpeg gpu
-  python -m restore_studio jalankan "video.mp4" --mulai 30 --durasi 10      (tes 10 detik)
-  python -m restore_studio cek
-  python -m restore_studio benchmark "video.mp4"
-  python -m restore_studio pekerjaan
+  python -m arahin_pulih jalankan "video.mp4"
+  python -m arahin_pulih jalankan "video.mp4" --branding imp --mesin directml --ffmpeg gpu
+  python -m arahin_pulih jalankan "video.mp4" --mulai 30 --durasi 10      (tes 10 detik)
+  python -m arahin_pulih cek
+  python -m arahin_pulih benchmark "video.mp4"
+  python -m arahin_pulih pekerjaan
 Menjalankan perintah 'jalankan' yang sama lagi = melanjutkan pekerjaan yang terhenti.
 """
 import argparse

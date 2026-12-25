@@ -1,7 +1,6 @@
 # Arahin Pulih
 
-> Nama lama: Restore Studio. Nama paket Python (`restore_studio`), variabel `RESTORE_STUDIO_*`, dan
-> nama repo GitHub sengaja belum diubah supaya pekerjaan yang sedang berjalan tidak rusak.
+> Nama lama: Restore Studio. Paket Python `arahin_pulih`, variabel `ARAHIN_PULIH_*`, repo GitHub `arahin-pulih`.
 
 Alat pribadi untuk merestorasi video lama: **hilangkan noise & kedip, warnai dengan AI, naikkan ke HD,
 beri judul**. Jalan di laptop sendiri (CPU, GPU opsional) dan nantinya bisa dibantu GPU T4 gratis

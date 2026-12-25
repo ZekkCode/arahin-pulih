@@ -1,8 +1,8 @@
 # AGENTS.md — rules for AI agents working on Arahin Pulih
 
-Product name: **Arahin Pulih** (renamed from "Restore Studio" on 2026-12-25 by the owner). The Python
-package `restore_studio`, env vars `RESTORE_STUDIO_*` and the GitHub repo name keep the old name on
-purpose; do not rename them without asking (running jobs and resume state depend on them).
+Product name: **Arahin Pulih** (renamed from "Restore Studio" on 2026-12-25 by the owner). Python
+package `arahin_pulih`, env vars `ARAHIN_PULIH_*`, GitHub repo `ZekkCode/arahin-pulih`. Do not
+reintroduce the old name. Job folders made before the rename cannot be resumed (none were kept).
 
 This file is the source of truth for any AI agent (Claude, Codex, Gemini, …) touching this repo.
 `CLAUDE.md` only points here. Read `CONTEXT.md` (what the project is) and `SECURITY.md` (what must
@@ -15,10 +15,10 @@ never happen) before changing anything. Design history and measured facts: `docs
    `docs/design-decisions.md` facts table, a job report in `media/laporan/`) or from a command you
    ran in this session. If you have not measured it, say "not measured" — never invent a number.
 2. **Verify before saying "done".** A change to the pipeline is done only after a short real run
-   (`python -m restore_studio jalankan <video> --mulai 30 --durasi 4`) and after looking at
+   (`python -m arahin_pulih jalankan <video> --mulai 30 --durasi 4`) and after looking at
    extracted frames. Report what you verified and what you did not.
 3. **Do not claim features that do not exist.** Implemented steps are listed in
-   `src/restore_studio/langkah/__init__.py` (`TERSEDIA`). Interpolation, stabilisation, face
+   `src/arahin_pulih/langkah/__init__.py` (`TERSEDIA`). Interpolation, stabilisation, face
    restoration, watermark removal, scratch repair and photo mode are **planned, not implemented**.
 4. **Check APIs/flags against the installed tool** (`ffmpeg -h filter=<name>`, `kaggle <cmd> -h`,
    `pip show`) instead of recalling them. Example of a real trap: `scale_vulkan` has no lanczos.
@@ -34,7 +34,7 @@ Automatic (no question): throttling, pausing, choosing a local engine, writing i
 **Ask the owner first** for:
 - uploading anything to Kaggle or any other service, or using Kaggle GPU quota;
 - deleting anything (work folders, outputs, Kaggle datasets) — prefer the Recycle Bin;
-- downloading a model or binary that is not already listed in `src/restore_studio/model.py`;
+- downloading a model or binary that is not already listed in `src/arahin_pulih/model.py`;
 - moving a failed Kaggle job onto the laptop (Q20);
 - changing system settings (registry, drivers, power plans, TDR) — the default answer is "don't".
 
@@ -51,8 +51,8 @@ Automatic (no question): throttling, pausing, choosing a local engine, writing i
 
 ## 4. Code conventions
 
-- Python 3.11+ (dev machine runs 3.13). Package in `src/restore_studio/`, run with
-  `PYTHONPATH=src python -m restore_studio …` or the launchers in `peluncur/`.
+- Python 3.11+ (dev machine runs 3.13). Package in `src/arahin_pulih/`, run with
+  `PYTHONPATH=src python -m arahin_pulih …` or the launchers in `peluncur/`.
 - **Naming:** user-facing names (folders, files, CLI subcommands/options, logs, reports, YAML
   keys) in **Indonesian**. Python identifiers follow the existing module (mostly Indonesian
   nouns/verbs, e.g. `Pekerjaan.jalankan`); keep a module consistent with itself. Comments Indonesian.
@@ -68,13 +68,13 @@ Automatic (no question): throttling, pausing, choosing a local engine, writing i
 ## 5. Repo map
 
 ```
-src/restore_studio/   package (cli, pipeline, penjaga/, mesin/, langkah/, kaggle/, laporan, benchmark)
+src/arahin_pulih/   package (cli, pipeline, penjaga/, mesin/, langkah/, kaggle/, laporan, benchmark)
 pengaturan/           batas-aman.yaml (safety limits), benchmark-lokal.json (generated, measured)
 preset/  branding/    job presets / title profiles (YAML)
 peluncur/             .bat launchers (use .venv)
 media/                masuk, hasil, siap-publish, kerja (resumable job dirs), laporan  — gitignored
 tools/                legacy single-file tool (still works; do not break it)
 docs/                 design decisions, architecture
-public/               GUI static assets (index.html, gaya.css, app.js); server in src/restore_studio/gui/
+public/               GUI static assets (index.html, gaya.css, app.js); server in src/arahin_pulih/gui/
                       GUI design rules: docs/desain-gui.md
 ```

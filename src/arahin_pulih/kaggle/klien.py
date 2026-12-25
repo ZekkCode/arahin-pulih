@@ -75,10 +75,10 @@ def kuota() -> str:
 
 # ---------------------------------------------------------------------------- paket
 def _zip_kode(dst: Path):
-    src = Path(__file__).resolve().parents[1]          # src/restore_studio
+    src = Path(__file__).resolve().parents[1]          # src/arahin_pulih
     with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
         for f in src.rglob("*.py"):
-            z.write(f, Path("src") / "restore_studio" / f.relative_to(src))
+            z.write(f, Path("src") / "arahin_pulih" / f.relative_to(src))
         for folder in ("preset", "pengaturan", "branding"):
             for f in (jalur.ROOT / folder).glob("*.yaml"):
                 z.write(f, Path(folder) / f.name)

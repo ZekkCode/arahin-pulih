@@ -8,7 +8,7 @@ Keamanan (SECURITY.md):
 - nilai rahasia tidak pernah dikirim ke browser (hanya ada/tidak)
 
 GUI tidak menjalankan pekerjaan di dalam prosesnya sendiri: setiap pekerjaan adalah proses
-'python -m restore_studio jalankan ...' terpisah. GUI membaca status.json & log. Jadi menutup GUI
+'python -m arahin_pulih jalankan ...' terpisah. GUI membaca status.json & log. Jadi menutup GUI
 tidak menghentikan render, dan render yang terhenti bisa dilanjutkan dari GUI maupun terminal.
 """
 import json
@@ -73,7 +73,7 @@ def _baca_json(p: Path) -> dict | None:
 def _hidup(pid) -> bool:
     try:
         pr = psutil.Process(int(pid))
-        return pr.is_running() and "restore_studio" in " ".join(pr.cmdline())
+        return pr.is_running() and "arahin_pulih" in " ".join(pr.cmdline())
     except Exception:
         return False
 
@@ -185,14 +185,14 @@ def _env_proses() -> dict:
 
 
 def mulai_proses(argumen: list[str], log_path: Path | None = None) -> int:
-    """Jalankan 'python -m restore_studio <argumen>' sebagai proses terpisah (tetap hidup kalau GUI ditutup)."""
+    """Jalankan 'python -m arahin_pulih <argumen>' sebagai proses terpisah (tetap hidup kalau GUI ditutup)."""
     flag = 0
     if os.name == "nt":
         flag = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW
     log_path = log_path or (jalur.KERJA / f"_gui-{int(time.time())}.log")
     log_path.parent.mkdir(parents=True, exist_ok=True)
     fh = open(log_path, "ab")
-    p = subprocess.Popen([_python(), "-m", "restore_studio", *argumen], cwd=str(jalur.ROOT), env=_env_proses(),
+    p = subprocess.Popen([_python(), "-m", "arahin_pulih", *argumen], cwd=str(jalur.ROOT), env=_env_proses(),
                          stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, creationflags=flag)
     return p.pid
 
