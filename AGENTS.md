@@ -1,4 +1,8 @@
-# AGENTS.md — rules for AI agents working on Restore Studio
+# AGENTS.md — rules for AI agents working on Arahin Pulih
+
+Product name: **Arahin Pulih** (renamed from "Restore Studio" on 2026-12-25 by the owner). The Python
+package `restore_studio`, env vars `RESTORE_STUDIO_*` and the GitHub repo name keep the old name on
+purpose; do not rename them without asking (running jobs and resume state depend on them).
 
 This file is the source of truth for any AI agent (Claude, Codex, Gemini, …) touching this repo.
 `CLAUDE.md` only points here. Read `CONTEXT.md` (what the project is) and `SECURITY.md` (what must
@@ -71,5 +75,6 @@ peluncur/             .bat launchers (use .venv)
 media/                masuk, hasil, siap-publish, kerja (resumable job dirs), laporan  — gitignored
 tools/                legacy single-file tool (still works; do not break it)
 docs/                 design decisions, architecture
-public/               GUI static assets (phase 2)
+public/               GUI static assets (index.html, gaya.css, app.js); server in src/restore_studio/gui/
+                      GUI design rules: docs/desain-gui.md
 ```

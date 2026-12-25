@@ -6,3 +6,4 @@ opencv-python==5.1.0.95
 PyYAML==6.0.5
 psutil==7.2.2
 kaggle==2.2.6
+pywebview==6.2.1

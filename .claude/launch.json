@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "arahin-pulih-gui",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "peluncur\\_python.bat", "gui", "--server-saja", "--port", "8765"],
+      "port": 8765
+    }
+  ]
+}

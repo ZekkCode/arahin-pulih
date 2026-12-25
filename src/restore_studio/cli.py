@@ -1,4 +1,4 @@
-"""Perintah terminal Restore Studio.
+"""Perintah terminal Arahin Pulih.
 
 Contoh:
   python -m restore_studio jalankan "video.mp4"
@@ -36,7 +36,8 @@ def cmd_jalankan(a):
     tanya = (lambda pesan: (print(pesan + " -> disetujui lewat --ya"), True)[1]) if a.ya else model.tanya_terminal
     pk = Pekerjaan(a.video, konfigurasi.preset(a.preset), a.preset, _branding_dari_args(a), aturan,
                    mesin_onnx=a.mesin, mode_ffmpeg=a.ffmpeg, diam=a.diam, mulai=a.mulai, durasi=a.durasi,
-                   keluaran=a.keluaran, lokal=not a.cloud, tanya=tanya)
+                   keluaran=a.keluaran, lokal=not a.cloud, tanya=tanya,
+                   perintah=sys.argv[1:])
     try:
         pk.jalankan()
     except KeyboardInterrupt:
@@ -47,7 +48,7 @@ def cmd_jalankan(a):
 def cmd_cek(a):
     from .mesin import ffmpeg as ff, onnx
     from .penjaga import sensor
-    print(f"Restore Studio {__version__}")
+    print(f"Arahin Pulih {__version__}")
     print(f"Root proyek : {jalur.ROOT}")
     print(f"Folder media: {jalur.MEDIA}")
     try:
@@ -94,8 +95,13 @@ def cmd_preset(a):
     print("Branding:", ", ".join(konfigurasi.daftar_nama(jalur.BRANDING)))
 
 
+def cmd_gui(a):
+    from .gui import jendela
+    jendela.buka("server" if a.server_saja else "browser" if a.browser else "jendela", a.port)
+
+
 def buat_parser():
-    ap = argparse.ArgumentParser(prog="restore-studio", description="Restorasi video lama: lokal (CPU/GPU) atau Kaggle.")
+    ap = argparse.ArgumentParser(prog="arahin-pulih", description="Restorasi video lama: lokal (CPU/GPU) atau Kaggle.")
     sub = ap.add_subparsers(dest="perintah", required=True)
 
     j = sub.add_parser("jalankan", help="restorasi satu video (atau lanjutkan yang terhenti)")
@@ -123,6 +129,11 @@ def buat_parser():
     b.set_defaults(fn=cmd_benchmark)
     sub.add_parser("pekerjaan", help="daftar pekerjaan dan statusnya").set_defaults(fn=cmd_pekerjaan)
     sub.add_parser("preset", help="daftar preset dan branding").set_defaults(fn=cmd_preset)
+    g = sub.add_parser("gui", help="buka tampilan Arahin Pulih (jendela desktop atau browser)")
+    g.add_argument("--browser", action="store_true", help="buka di browser, bukan jendela desktop")
+    g.add_argument("--server-saja", action="store_true", help="jalankan server tanpa membuka jendela")
+    g.add_argument("--port", type=int, help="port lokal (default: 8765 atau berikutnya yang kosong)")
+    g.set_defaults(fn=cmd_gui)
 
     from .kaggle import cli as kcli
     kcli.daftarkan(sub)

@@ -105,7 +105,7 @@ def siapkan_paket(sumber: Path, nama_preset: str, branding: dict | None, mulai, 
     _tulis(d_data / "job.json", job)
     slug_data = f"rs-job-{jid}"
     _tulis(d_data / "dataset-metadata.json",
-           {"title": f"Restore Studio job {jid}", "id": f"{user}/{slug_data}", "licenses": [{"name": "unknown"}]})
+           {"title": f"Arahin Pulih job {jid}", "id": f"{user}/{slug_data}", "licenses": [{"name": "unknown"}]})
 
     shutil.copyfile(Path(__file__).with_name("kernel_run.py"), d_kernel / "run.py")
     slug_kernel = f"rs-run-{jid}"

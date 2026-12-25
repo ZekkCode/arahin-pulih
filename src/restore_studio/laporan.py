@@ -48,7 +48,7 @@ def tulis(pekerjaan) -> str:
                      f"{p.get('jumlah_jeda', 0)}x / {p.get('total_jeda_menit', 0)} mnt | {suhu} | {catatan} |")
     baris += ["", "## Pengaturan preset", "", "```json",
               json.dumps(pekerjaan.preset, indent=2, ensure_ascii=False), "```",
-              "", f"_Dibuat {datetime.now().isoformat(timespec='seconds')} oleh Restore Studio._", ""]
+              "", f"_Dibuat {datetime.now().isoformat(timespec='seconds')} oleh Arahin Pulih._", ""]
     path = dasar.with_suffix(".md")
     path.write_text("\n".join(baris), encoding="utf-8")
     return str(path)

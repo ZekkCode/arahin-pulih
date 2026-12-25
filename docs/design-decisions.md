@@ -79,6 +79,14 @@ Last updated: 2026-12-25 (rounds 1–4 answered, benchmarks measured).
 
 | R4-3 | Engine defaults from measurements | ffmpeg mode default **cpu** on this laptop (GPU path measured slower). Colour default **cpu** (DirectML faster but unstable). Benchmark recommends a GPU engine only if it was both faster and stable. Heat guard uses throttling (`% Processor Performance`) as primary signal because the temperature sensor is nearly static. |
 
+## Decisions — round 5 (phase 2 start)
+
+| # | Topic | Decision |
+|---|---|---|
+| R5-1 | Product name | Owner renamed the product to **Arahin Pulih** (2026-12-25). Internal identifiers (`restore_studio`, `RESTORE_STUDIO_*`, repo `restore-studio`) unchanged for now. |
+| R5-2 | GUI architecture | stdlib `ThreadingHTTPServer` on 127.0.0.1 + static `public/`; per-session token for every POST/PUT, Host check, strict CSP. Jobs run as separate processes; GUI reads `status.json`. Manual pause = `jeda.flag` file read by the guard. Desktop window via pywebview 6.2.1 (fallback: Edge `--app`, then browser). |
+| R5-3 | GUI design | "Light table" direction, film-strip progress as the single bold element. See `docs/desain-gui.md`. |
+
 ## Open
 
 - Kaggle backend: real run needs the owner's `.env` credentials; dry-run packaging only until then.

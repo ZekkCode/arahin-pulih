@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="rs-token" content="{{TOKEN}}">
+  <title>Arahin Pulih</title>
+  <link rel="icon" href="ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+  <div class="kerangka">
+    <aside class="samping" aria-label="Navigasi">
+      <div class="merek">
+        <img src="ikon.svg" alt="" width="28" height="28">
+        <span>Arahin Pulih</span>
+      </div>
+      <div class="bahasa" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-bahasa="id">ID</button>
+        <button type="button" data-bahasa="en">EN</button>
+      </div>
+      <a class="tombol utama lebar" href="#/baru" data-t="nav.baru"></a>
+      <h2 class="judul-samping" data-t="nav.pekerjaan"></h2>
+      <ul id="daftar-pekerjaan" class="daftar-pekerjaan"></ul>
+      <nav class="nav-bawah">
+        <a href="#/laporan" data-t="nav.laporan"></a>
+        <a href="#/pengaturan" data-t="nav.pengaturan"></a>
+      </nav>
+      <div id="kondisi-laptop" class="kondisi-laptop" aria-live="polite"></div>
+    </aside>
+    <main id="isi" class="isi" tabindex="-1"></main>
+  </div>
+  <div id="dialog-latar" class="dialog-latar" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-judul">
+      <h2 id="dialog-judul"></h2>
+      <div id="dialog-isi"></div>
+      <div class="dialog-aksi">
+        <button type="button" class="tombol" id="dialog-batal"></button>
+        <button type="button" class="tombol utama" id="dialog-ok"></button>
+      </div>
+    </div>
+  </div>
+  <div id="pesan" class="pesan" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

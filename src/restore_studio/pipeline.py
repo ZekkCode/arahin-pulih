@@ -36,7 +36,7 @@ def _tulis_json(path: Path, data: dict):
 class Pekerjaan:
     def __init__(self, sumber, preset: dict, nama_preset: str, branding: dict | None, aturan: dict,
                  mesin_onnx="auto", mode_ffmpeg="auto", diam=False, mulai=None, durasi=None,
-                 keluaran=None, log=print, lokal=True, tanya=model.tanya_terminal):
+                 keluaran=None, log=print, lokal=True, tanya=model.tanya_terminal, perintah=None):
         ff.perlu_ffmpeg()
         self.sumber = Path(sumber).resolve()
         if not self.sumber.exists():
@@ -72,6 +72,9 @@ class Pekerjaan:
             raise ValueError("Keluaran tidak boleh menimpa file asli.")
         self.path_status = self.folder / "status.json"
         self.status = self._muat_status()
+        self.perintah = perintah
+        self.penjaga.file_jeda = self.folder / "jeda.flag"
+        self.penjaga.saat_jeda = self._saat_jeda
 
     # ------------------------------------------------------------------ status
     def _muat_status(self) -> dict:
@@ -122,7 +125,10 @@ class Pekerjaan:
         ow, oh = ff.ukuran_keluaran(w, h, int(skala.get("sisi_pendek", 1080)))
         enc_ada = ff.encoder_tersedia()
         film_bawah = (wil[1] + wil[3]) / h
-        self._simpan_status(keadaan="berjalan", total_frame=self.total_frame, jumlah_segmen=jumlah_seg,
+        self._simpan_status(keadaan="berjalan", pid=os.getpid(), perintah=self.perintah, cwd=os.getcwd(), jeda=None,
+                            nama_sumber=self.sumber.name, lebar=w, tinggi=h, fps=float(fps),
+                            frame_awal=self.frame_awal, frame_per_segmen=seg_n,
+                            total_frame=self.total_frame, jumlah_segmen=jumlah_seg,
                             ukuran_keluaran=[ow, oh], keluaran=str(self.keluaran))
 
         frame_selesai = sum(min(seg_n, self.total_frame - k * seg_n) for k in self.status["segmen_selesai"])
@@ -229,15 +235,20 @@ class Pekerjaan:
         else:
             ff.gabung(segmen, self.sumber, self.keluaran, self.info["ada_audio"], self.folder)
 
+    def _saat_jeda(self, alasan):
+        jeda = {"alasan": alasan, "sejak": datetime.now().isoformat(timespec="seconds")} if alasan else None
+        self._simpan_status(jeda=jeda)
+
     def _lapor_progres(self, selesai, frame_sesi, t_sesi, k, jumlah_seg):
-        dt = max(time.time() - t_sesi, 1e-6)
+        dt = max(time.time() - t_sesi - self.penjaga.jeda_total, 1e-6)   # waktu jeda tidak dihitung
         fps = frame_sesi / dt
         sisa = self.total_frame - selesai
         eta = sisa / fps if fps > 0 else None
         suhu = sensor.suhu_cpu()
         prog = {"frame": selesai, "total": self.total_frame, "persen": round(100 * selesai / max(1, self.total_frame), 1),
                 "fps": round(fps, 2), "eta_detik": round(eta) if eta else None, "segmen": k, "jumlah_segmen": jumlah_seg,
-                "suhu_cpu_c": suhu, "diperbarui": datetime.now().isoformat(timespec="seconds")}
+                "suhu_cpu_c": suhu, "performa_cpu_persen": self.penjaga.nilai.get("performa"),
+                "dicas": self.penjaga.nilai.get("dicas"), "diperbarui": datetime.now().isoformat(timespec="seconds")}
         self._simpan_status(progres=prog)
         eta_t = time.strftime("%H:%M:%S", time.gmtime(eta)) if eta else "?"
         print(f"\r  {prog['persen']:5.1f}%  frame {selesai}/{self.total_frame}  {fps:.2f} fps  ETA {eta_t}  "

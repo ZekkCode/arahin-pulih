@@ -1,4 +1,4 @@
-# CONTEXT.md — what Restore Studio is
+# CONTEXT.md — what Arahin Pulih is
 
 ## Purpose
 

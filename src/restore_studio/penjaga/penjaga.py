@@ -49,6 +49,8 @@ class Penjaga:
         self._perlu_istirahat_throttle = False
         self._terakhir_istirahat = time.time()
         self._berhenti = threading.Event()
+        self.file_jeda = None        # Path; kalau file ini ada -> jeda manual (dibuat oleh GUI)
+        self.saat_jeda = None        # callback(alasan | None): dipanggil saat mulai/selesai jeda
         self.terapkan_prioritas()
         if lokal:
             threading.Thread(target=self._pantau, daemon=True, name="penjaga-sensor").start()
@@ -119,6 +121,8 @@ class Penjaga:
     # ------------------------------------------------------------------ keputusan
     def alasan_jeda(self) -> tuple[str, float] | None:
         """(alasan, lama_istirahat_detik). lama 0 = tunggu sampai kondisi aman."""
+        if self.file_jeda is not None and self.file_jeda.exists():
+            return "dijeda manual dari GUI", 0
         if not self.lokal:
             return None
         n = self.nilai
@@ -137,6 +141,10 @@ class Penjaga:
         return None
 
     def _boleh_lanjut(self) -> bool:
+        if self.file_jeda is not None and self.file_jeda.exists():
+            return False
+        if not self.lokal:
+            return True
         n = self.nilai
         if n["suhu"] is not None and n["suhu"] > float(self.aturan.get("suhu_lanjut_c", 75)):
             return False
@@ -155,6 +163,8 @@ class Penjaga:
         rencana = f"istirahat {lama / 60:.0f} menit" if lama else "menunggu kondisi aman"
         self.log(f"\nJEDA: {alasan}. {rencana[0].upper() + rencana[1:]} (proses tidak diulang)...")
         self._sedang_jeda = True
+        if self.saat_jeda:
+            self.saat_jeda(alasan)
         self._suspend(True)
         try:
             if lama:
@@ -164,6 +174,8 @@ class Penjaga:
         finally:
             self._suspend(False)
             self._sedang_jeda = False
+            if self.saat_jeda:
+                self.saat_jeda(None)
         self._terakhir_istirahat = time.time()
         durasi = time.time() - mulai
         self.jeda_total += durasi

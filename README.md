@@ -1,4 +1,7 @@
-# Restore Studio
+# Arahin Pulih
+
+> Nama lama: Restore Studio. Nama paket Python (`restore_studio`), variabel `RESTORE_STUDIO_*`, dan
+> nama repo GitHub sengaja belum diubah supaya pekerjaan yang sedang berjalan tidak rusak.
 
 Alat pribadi untuk merestorasi video lama: **hilangkan noise & kedip, warnai dengan AI, naikkan ke HD,
 beri judul**. Jalan di laptop sendiri (CPU, GPU opsional) dan nantinya bisa dibantu GPU T4 gratis
@@ -9,14 +12,24 @@ dari Kaggle. Hanya jalan saat kamu perintah, bukan 24 jam.
 ## Pakai cepat (Windows)
 
 1. Sekali saja: klik dua kali `peluncur\Setup.bat` (membuat `.venv` dan memasang dependensi).
-2. Seret video ke salah satu peluncur:
+2. Klik dua kali **`peluncur\Arahin Pulih.bat`** untuk membuka tampilan (jendela desktop), atau
+   seret video langsung ke salah satu peluncur:
 
 | Peluncur | Isinya |
 |---|---|
-| `Restore.bat` | denoise + warna + HD, tanpa judul |
-| `Restore + Judul IMP.bat` | sama, plus judul "Indonesia Masa Lampau" / "fb @IndonesiaPASt" |
-| `Restore (mode diam).bat` | lebih pelan, tidak mengganggu saat laptop dipakai |
+| `Arahin Pulih.bat` | buka tampilan: video baru, progres pita film, jeda/lanjut, laporan, pengaturan |
+| `Arahin Pulih (browser).bat` | tampilan yang sama, dibuka di browser |
+| `Pulihkan.bat` | seret video: denoise + warna + HD, tanpa judul |
+| `Pulihkan + Judul IMP.bat` | sama, plus judul "Indonesia Masa Lampau" / "fb @IndonesiaPASt" |
+| `Pulihkan (mode diam).bat` | lebih pelan, tidak mengganggu saat laptop dipakai |
 | `Cek Sistem.bat` | cek ffmpeg, GPU, model, suhu/charger, Kaggle, daftar pekerjaan |
+
+### Tampilan
+
+- Dua bahasa (ID/EN), hanya bisa dibuka dari laptop ini (127.0.0.1).
+- Progres tampil sebagai **pita film**: tiap frame = 10 detik video, sepia = belum, berwarna = sudah jadi.
+- Tombol **Jeda / Teruskan / Hentikan / Lanjutkan dari segmen terakhir**.
+- Menutup tampilan **tidak** menghentikan render. Buka lagi kapan saja untuk melihat progresnya.
 
 Hasil: `media\hasil\<nama> - restored.mp4`. Laporan: `media\laporan\`.
 Video asli tidak pernah diubah.
@@ -32,6 +45,7 @@ pekerjaan **lanjut dari segmen terakhir**, tidak mengulang dari awal.
 .\peluncur\_python.bat jalankan "lama.mp4" --judul "Surabaya 1930" --credit "fb @IndonesiaPASt"
 .\peluncur\_python.bat jalankan "lama.mp4" --mulai 30 --durasi 5      # tes 5 detik dulu
 .\peluncur\_python.bat jalankan "lama.mp4" --preset cepat              # pratinjau cepat
+.\peluncur\_python.bat gui                                           # buka tampilan
 .\peluncur\_python.bat cek
 .\peluncur\_python.bat pekerjaan
 .\peluncur\_python.bat benchmark "lama.mp4"                           # ukur CPU vs GPU di laptop ini
