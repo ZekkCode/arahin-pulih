@@ -1,0 +1,23 @@
+# Preset standar: bersihkan noise + warnai + HD. Judul TIDAK termasuk (pilih branding per pekerjaan).
+nama: standar
+deskripsi: Denoise sedang, pewarnaan AI, upscale ke HD (sisi pendek 1080)
+denoise:
+  kekuatan: sedang       # mati | cepat | ringan | sedang | kuat
+  deflicker: true
+warna:
+  aktif: true
+  ukuran: 256            # resolusi kerja model (256 cepat; 384/512 lebih detail tapi jauh lebih lambat)
+  tiap_frame: 8          # AI menghitung warna tiap N frame, sisanya mengikuti gerakan (optical flow)
+  smoothing: 0.5         # 0..0.9, makin besar makin stabil (tidak berkedip)
+  saturasi: 1.0
+  batas_chroma: 45       # batas lembut kepekatan warna supaya tidak neon (0 = tanpa batas)
+  lindungi_putih: true   # teks/caption putih tetap putih
+  wilayah: auto          # auto = hanya area film (abaikan bar hitam); full = seluruh frame
+  ambang_adegan: 22      # sensitivitas deteksi pergantian adegan
+skala:
+  sisi_pendek: 1080      # vertikal -> 1080x1920, landscape -> tinggi 1080
+  sharpen: 0.35
+  grain: 0
+encode:
+  crf: 16
+  preset: medium

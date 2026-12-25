@@ -1,0 +1,6 @@
+nama: restorasi-saja
+deskripsi: Denoise + upscale HD, tanpa pewarnaan
+denoise: {kekuatan: sedang, deflicker: true}
+warna: {aktif: false}
+skala: {sisi_pendek: 1080, sharpen: 0.35, grain: 0}
+encode: {crf: 16, preset: medium}

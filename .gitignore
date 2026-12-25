@@ -1,0 +1,36 @@
+# --- rahasia ---
+.env
+.env.*
+!.env.example
+kaggle.json
+access_token*
+
+# --- media & hasil (besar / pribadi) ---
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+media/*/*
+!media/*/.gitkeep
+work/
+pengaturan/benchmark-lokal.json
+
+# --- model AI (besar, diunduh oleh alat) ---
+*.onnx
+*.pth
+*.safetensors
+*.bin
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# --- sistem ---
+Thumbs.db
+desktop.ini
+.DS_Store

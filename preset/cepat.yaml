@@ -1,0 +1,6 @@
+nama: cepat
+deskripsi: Versi cepat untuk pratinjau - denoise ringan, warna lebih jarang dihitung, encode cepat
+denoise: {kekuatan: cepat, deflicker: true}
+warna: {aktif: true, ukuran: 256, tiap_frame: 12, smoothing: 0.5, saturasi: 1.0, batas_chroma: 45, lindungi_putih: true, wilayah: auto, ambang_adegan: 22}
+skala: {sisi_pendek: 1080, sharpen: 0.35, grain: 0}
+encode: {crf: 18, preset: veryfast}

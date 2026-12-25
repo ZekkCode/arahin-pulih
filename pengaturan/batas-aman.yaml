@@ -1,0 +1,25 @@
+# Batas aman laptop. Semua angka bisa diubah. Dibaca setiap pekerjaan dimulai.
+# Keputusan asal: docs/design-decisions.md (Q4).
+
+# CATATAN: sensor suhu ACPI laptop ini hampir statis (terverifikasi 2026-12-25), jadi batas suhu
+# hanya pelengkap. Indikator utama panas = throttling (performa CPU turun jauh saat dibebani).
+suhu_jeda_c: 85          # jeda kalau suhu CPU mencapai angka ini
+suhu_lanjut_c: 75        # lanjut lagi kalau suhu sudah turun ke angka ini
+ambang_throttle_persen: 70     # normal di laptop ini: idle 105-125 %, beban penuh 92-99 %
+throttle_berturut: 3           # berapa kali cek berturut-turut di bawah ambang sebelum istirahat
+istirahat_throttle_menit: 3    # lama istirahat saat terdeteksi throttling
+istirahat_tiap_menit: 0        # istirahat terjadwal (0 = mati), mis. 45
+istirahat_lama_menit: 3
+maks_thread: 6           # dari 8 thread Ryzen 5 3500U (~75%), supaya laptop tetap bisa dipakai
+hanya_saat_dicas: true   # kerja berat lokal hanya saat charger tersambung
+prioritas: rendah        # normal | rendah | sangat_rendah
+interval_cek_detik: 10   # seberapa sering suhu & charger dicek
+
+# mode "diam" (--diam): dipakai saat kamu sedang bekerja di laptop
+mode_diam:
+  maks_thread: 2
+  prioritas: sangat_rendah
+
+# pilihan mesin default (auto = pakai hasil benchmark-lokal.json kalau ada, kalau tidak: cpu)
+onnx_mesin: auto         # auto | cpu | directml | cuda
+ffmpeg_mode: auto        # auto | cpu | gpu

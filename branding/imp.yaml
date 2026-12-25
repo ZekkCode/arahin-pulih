@@ -1,0 +1,10 @@
+# Profil judul "Indonesia Masa Lampau". Dipakai hanya kalau dipilih: --branding imp
+nama: imp
+judul: Indonesia Masa Lampau
+credit: fb @IndonesiaPASt
+font_judul: georgiab.ttf
+font_credit: segoeuib.ttf
+warna_judul: "0xF3E6C8"   # krem
+warna_credit: "0xD6B46A"  # emas
+ukuran: 0.07              # relatif lebar video
+posisi_y: null            # null = otomatis (tengah bar hitam di bawah film, atau dekat bawah)

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Pemindai rahasia & file terlarang sebelum commit (lihat SECURITY.md).
+# Aktifkan sekali: git config core.hooksPath .githooks
+PY="$(git rev-parse --show-toplevel)/.venv/Scripts/python.exe"
+[ -x "$PY" ] || PY=python
+exec "$PY" "$(git rev-parse --show-toplevel)/.githooks/cek_rahasia.py"
