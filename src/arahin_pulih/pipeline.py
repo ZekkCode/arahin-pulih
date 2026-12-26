@@ -113,7 +113,12 @@ class Pekerjaan:
         self.log(f"Preset   : {self.nama_preset}   Branding: {(self.branding or {}).get('nama', '-')}")
         self.log(f"Mesin    : warna={self.mesin_onnx}  ffmpeg={self.mode_ffmpeg}  thread={thread}  "
                  f"prioritas={self.penjaga.aturan.get('prioritas')}")
-        if wil != (0, 0, w, h):
+        skala = self.preset.get("skala", {})
+        potong = skala.get("potong") == "area_film" and wil != (0, 0, w, h)
+        cx, cy, cw, ch = wil if potong else (0, 0, w, h)
+        if potong:
+            self.log(f"Crop     : bar hitam dibuang, gambar {cw}x{ch} dari ({cx},{cy})")
+        elif wil != (0, 0, w, h):
             self.log(f"Area film: {wil[2]}x{wil[3]} di ({wil[0]},{wil[1]}) - di luar area tetap hitam-putih")
 
         pewarna = None
@@ -121,10 +126,9 @@ class Pekerjaan:
             path_model = model.pastikan("ddcolor", tanya=self.tanya)
             pewarna = Pewarna(path_model, self.mesin_onnx, thread, self.preset.get("warna", {}), wil, (w, h), log=self.log)
 
-        skala = self.preset.get("skala", {})
-        ow, oh = ff.ukuran_keluaran(w, h, int(skala.get("sisi_pendek", 1080)))
+        ow, oh = ff.ukuran_keluaran(cw, ch, int(skala.get("sisi_pendek", 1080)))
         enc_ada = ff.encoder_tersedia()
-        film_bawah = (wil[1] + wil[3]) / h
+        film_bawah = 1.0 if potong else (wil[1] + wil[3]) / h
         self._simpan_status(keadaan="berjalan", pid=os.getpid(), perintah=self.perintah, cwd=os.getcwd(), jeda=None,
                             nama_sumber=self.sumber.name, lebar=w, tinggi=h, fps=float(fps),
                             frame_awal=self.frame_awal, frame_per_segmen=seg_n,
@@ -152,7 +156,7 @@ class Pekerjaan:
 
                 cmd_baca = ff.perintah_baca(self.sumber, t0, n, self.preset.get("denoise", {}), self.mode_ffmpeg, thread)
                 f_judul = judul_mod.filter_judul(self.branding, self.folder, ow, oh, film_bawah, offset_judul)
-                cmd_tulis = ff.perintah_tulis(tmp.name, w, h, self.info["fps_teks"], skala,
+                cmd_tulis = ff.perintah_tulis(tmp.name, cw, ch, self.info["fps_teks"], skala,
                                               self.preset.get("encode", {}), f_judul, self.mode_ffmpeg, thread, enc_ada)
                 flag = self.penjaga.flag_proses
                 baca = subprocess.Popen(cmd_baca, stdout=subprocess.PIPE, bufsize=w * h * 4, creationflags=flag)
@@ -167,6 +171,8 @@ class Pekerjaan:
                             break
                         g = np.frombuffer(buf, np.uint8).reshape(h, w)
                         bgr = pewarna.warnai(g) if pewarna else np.repeat(g[:, :, None], 3, axis=2)
+                        if potong:
+                            bgr = np.ascontiguousarray(bgr[cy:cy + ch, cx:cx + cw])
                         tulis.stdin.write(bgr.tobytes())
                         dibaca += 1
                         frame_sesi += 1   # total frame yang diproses di sesi ini (untuk fps/ETA)

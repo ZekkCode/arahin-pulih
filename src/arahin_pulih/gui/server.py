@@ -237,6 +237,8 @@ def buat_pekerjaan(d: dict) -> dict:
         arg += ["--ffmpeg", mode]
         if d.get("diam"):
             arg.append("--diam")
+    if d.get("potong"):
+        arg.append("--potong")
     if d.get("tes"):
         arg += ["--mulai", str(float(d.get("mulai") or 0)), "--durasi", str(max(1.0, min(60.0, float(d.get("durasi") or 5))))]
     if mesin == "kaggle":

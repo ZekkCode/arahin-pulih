@@ -44,6 +44,8 @@ pekerjaan **lanjut dari segmen terakhir**, tidak mengulang dari awal.
 .\peluncur\_python.bat jalankan "lama.mp4" --judul "Surabaya 1930" --credit "fb @IndonesiaPASt"
 .\peluncur\_python.bat jalankan "lama.mp4" --mulai 30 --durasi 5      # tes 5 detik dulu
 .\peluncur\_python.bat jalankan "lama.mp4" --preset cepat              # pratinjau cepat
+.\peluncur\_python.bat jalankan "lama.mp4" --potong                    # buang bar hitam, crop ke area film
+.\peluncur\_python.bat jalankan "lama.mp4" --preset warna-pekat --branding imp-watermark
 .\peluncur\_python.bat gui                                           # buka tampilan
 .\peluncur\_python.bat cek
 .\peluncur\_python.bat pekerjaan
@@ -52,12 +54,13 @@ pekerjaan **lanjut dari segmen terakhir**, tidak mengulang dari awal.
 
 | Opsi | Arti |
 |---|---|
-| `--preset standar\|restorasi-saja\|cepat` | isi di folder `preset\` (bisa diubah / ditambah) |
-| `--branding imp` | profil judul di folder `branding\` |
+| `--preset standar\|warna-pekat\|restorasi-saja\|cepat` | isi di folder `preset\` (bisa diubah / ditambah). `warna-pekat` = warna lebih hidup |
+| `--branding imp\|imp-watermark` | profil judul di folder `branding\`. `imp` = judul besar (cocok di bar hitam), `imp-watermark` = kecil di pojok kanan bawah |
 | `--judul`, `--credit` | judul kustom untuk satu pekerjaan |
 | `--mesin auto\|cpu\|directml` | mesin pewarnaan. `directml` = GPU laptop (eksperimental, lihat bawah) |
 | `--ffmpeg auto\|cpu\|gpu` | mesin denoise/upscale/encode |
 | `--diam` | 2 thread, prioritas sangat rendah |
+| `--potong` | buang bar hitam: crop ke area film lalu upscale. Jangan dipakai kalau caption ada di bar hitam |
 | `--keluaran path.mp4` | lokasi hasil |
 
 ## Pengaman laptop

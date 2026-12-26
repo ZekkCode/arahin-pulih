@@ -38,7 +38,11 @@ def filter_judul(branding: dict | None, folder_kerja: Path, W: int, H: int,
     t_size = int(W * float(branding.get("ukuran", 0.07)))
     c_size = int(t_size * 0.55)
     t = f"(t+{offset_detik:.3f})"
-    fade = f"alpha='if(lt({t},0.3),0,if(lt({t},1.3),{t}-0.3,1))'"
+    op = max(0.1, min(1.0, float(branding.get("opasitas", 1.0))))
+    fade = f"alpha='{op:g}*if(lt({t},0.3),0,if(lt({t},1.3),{t}-0.3,1))'"
+    margin = int(W * 0.03)
+    posisi_x = str(branding.get("posisi_x", "tengah"))   # tengah | kanan | kiri (kanan/kiri = gaya watermark)
+    x = {"kanan": f"w-text_w-{margin}", "kiri": str(margin)}.get(posisi_x, "(w-text_w)/2")
     y_judul = int(H * cy - (t_size + c_size * 1.4) / 2)
     out = []
     for jenis, teks, font, ukuran, warna, y in (
@@ -52,5 +56,5 @@ def filter_judul(branding: dict | None, folder_kerja: Path, W: int, H: int,
         (folder_kerja / f"{jenis}.txt").write_text(str(teks), encoding="utf-8")
         sh = max(2, ukuran // 18)
         out.append(f"drawtext=fontfile={jenis}.ttf:textfile={jenis}.txt:fontsize={ukuran}:fontcolor={warna}:"
-                   f"x=(w-text_w)/2:y={y}:shadowcolor=black@0.85:shadowx={sh}:shadowy={sh}:{fade}")
+                   f"x={x}:y={y}:shadowcolor=black@0.85:shadowx={sh}:shadowy={sh}:{fade}")
     return out

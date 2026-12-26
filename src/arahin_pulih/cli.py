@@ -34,7 +34,10 @@ def cmd_jalankan(a):
         return klien.jalankan_dari_cli(a)
     aturan = konfigurasi.batas_aman()
     tanya = (lambda pesan: (print(pesan + " -> disetujui lewat --ya"), True)[1]) if a.ya else model.tanya_terminal
-    pk = Pekerjaan(a.video, konfigurasi.preset(a.preset), a.preset, _branding_dari_args(a), aturan,
+    preset = konfigurasi.preset(a.preset)
+    if a.potong:   # masuk ke preset -> ikut menentukan id pekerjaan (hasil berbeda = pekerjaan berbeda)
+        preset.setdefault("skala", {})["potong"] = "area_film"
+    pk = Pekerjaan(a.video, preset, a.preset, _branding_dari_args(a), aturan,
                    mesin_onnx=a.mesin, mode_ffmpeg=a.ffmpeg, diam=a.diam, mulai=a.mulai, durasi=a.durasi,
                    keluaran=a.keluaran, lokal=not a.cloud, tanya=tanya,
                    perintah=sys.argv[1:])
@@ -114,6 +117,8 @@ def buat_parser():
                    help="mesin model warna (kaggle = kirim ke GPU T4 Kaggle)")
     j.add_argument("--ffmpeg", default="auto", choices=["auto", "cpu", "gpu"], help="mode ffmpeg")
     j.add_argument("--diam", action="store_true", help="mode diam: 2 thread, prioritas sangat rendah")
+    j.add_argument("--potong", action="store_true",
+                   help="buang bar hitam: crop ke area film yang terdeteksi, lalu upscale (jangan dipakai kalau caption ada di bar)")
     j.add_argument("--mulai", type=float, help="(tes) mulai detik ke-")
     j.add_argument("--durasi", type=float, help="(tes) proses N detik saja")
     j.add_argument("--keluaran", help="path file hasil (default: media/hasil/)")

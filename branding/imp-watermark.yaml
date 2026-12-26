@@ -1,0 +1,13 @@
+# Watermark kecil "Indonesia Masa Lampau" di pojok kanan bawah, semi-transparan.
+# Cocok untuk video yang di-crop (tanpa bar hitam) supaya judul tidak menutupi gambar.
+nama: imp-watermark
+judul: Indonesia Masa Lampau
+credit: fb @IndonesiaPASt
+font_judul: georgiab.ttf
+font_credit: segoeuib.ttf
+warna_judul: "0xF3E6C8"   # krem
+warna_credit: "0xD6B46A"  # emas
+ukuran: 0.032             # relatif lebar video (judul besar: 0.07)
+posisi_x: kanan           # tengah | kanan | kiri
+posisi_y: 0.9             # titik tengah blok teks, relatif tinggi video
+opasitas: 0.8

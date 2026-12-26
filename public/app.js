@@ -32,6 +32,7 @@ const T = {
     "baru.m.kaggle.belum": "Isi KAGGLE_USERNAME dan KAGGLE_API_TOKEN di file .env dulu, lalu buka ulang Arahin Pulih.",
     "baru.tes": "Coba potongan pendek dulu", "baru.tes.ket": "Untuk melihat hasil warna dan judul sebelum mengerjakan seluruh video.",
     "baru.mulai": "Mulai detik ke-", "baru.durasi": "Lama (detik)",
+    "baru.potong": "Buang bar hitam (crop)", "baru.potong.ket": "Gambar dipotong ke area film lalu diperbesar ke HD. Jangan dicentang kalau ada caption di bar hitam.",
     "baru.diam": "Mode diam", "baru.diam.ket": "2 thread, prioritas paling rendah. Lebih lambat, laptop tetap enak dipakai.",
     "baru.tombol": "Mulai restorasi", "baru.memulai": "Memulai…", "baru.pilihdulu": "Pilih video dulu.",
     "baru.model": "Model warna DDColor ({mb} MB, {lis}) belum ada dan akan diunduh dari sumber resminya saat pekerjaan dimulai.",
@@ -88,6 +89,7 @@ const T = {
     "baru.m.kaggle.belum": "Fill KAGGLE_USERNAME and KAGGLE_API_TOKEN in the .env file, then reopen Arahin Pulih.",
     "baru.tes": "Try a short clip first", "baru.tes.ket": "Check colours and title before processing the whole video.",
     "baru.mulai": "Start at second", "baru.durasi": "Length (seconds)",
+    "baru.potong": "Remove black bars (crop)", "baru.potong.ket": "Crops to the film area, then upscales to HD. Leave off when a caption sits in the black bar.",
     "baru.diam": "Quiet mode", "baru.diam.ket": "2 threads, lowest priority. Slower, laptop stays responsive.",
     "baru.tombol": "Start restoring", "baru.memulai": "Starting…", "baru.pilihdulu": "Choose a video first.",
     "baru.model": "The DDColor colour model ({mb} MB, {lis}) is not here yet and will be downloaded from its official source when the job starts.",
@@ -290,6 +292,9 @@ async function tampilBaru() {
         </div>
       </section>
 
+      <section class="bagian" id="bagian-potong">
+        <label class="centang"><input type="checkbox" id="potong"><span><strong>${esc(t("baru.potong"))}</strong><br><span class="ket">${esc(t("baru.potong.ket"))}</span></span></label>
+      </section>
       <section class="bagian">
         <label class="centang"><input type="checkbox" id="tes"><span><strong>${esc(t("baru.tes"))}</strong><br><span class="ket">${esc(t("baru.tes.ket"))}</span></span></label>
         <div id="tes-isi" class="baris" hidden>
@@ -309,7 +314,7 @@ async function tampilBaru() {
     if (e.target.name === "video") pilihVideo(e.target.value);
     if (e.target.name === "judulmode") $("#judul-kustom").hidden = e.target.value !== "kustom";
     if (e.target.id === "tes") $("#tes-isi").hidden = !e.target.checked;
-    if (e.target.name === "mesin") $("#bagian-diam").hidden = e.target.value === "kaggle";
+    if (e.target.name === "mesin") { $("#bagian-diam").hidden = e.target.value === "kaggle"; $("#bagian-potong").hidden = e.target.value === "kaggle"; }
   });
   form.addEventListener("submit", kirimBaru);
 
@@ -373,7 +378,7 @@ async function kirimBaru(e) {
     branding: judulmode.startsWith("b:") ? judulmode.slice(2) : null,
     judul: judulmode === "kustom" ? $("#teks-judul").value : null,
     credit: judulmode === "kustom" ? $("#teks-credit").value : null,
-    tes: $("#tes").checked, mulai: $("#tes-mulai").value, durasi: $("#tes-durasi").value, diam: $("#diam").checked,
+    tes: $("#tes").checked, mulai: $("#tes-mulai").value, durasi: $("#tes-durasi").value, diam: $("#diam").checked, potong: $("#potong").checked,
   };
   if (body.mesin === "kaggle") {
     const mb = pilihVideo.info?.mb ?? "?";
