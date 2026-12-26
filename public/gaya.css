@@ -219,10 +219,10 @@ input[type="number"] { width: 110px; }
 .pesan.galat { background: var(--pensil); }
 
 @media (max-width: 860px) {
-  .kerangka { grid-template-columns: 1fr; }
+  .kerangka { grid-template-columns: minmax(0, 1fr); }   /* minmax: pita film yang panjang tidak melebarkan halaman */
   .samping { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--garis); }
   .isi { padding: 20px 18px 48px; }
-  .dua-kolom { grid-template-columns: 1fr; }
+  .dua-kolom { grid-template-columns: minmax(0, 1fr); }
   .kepala h1 { font-size: var(--skala-4); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
