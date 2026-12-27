@@ -47,7 +47,7 @@ when on battery, too hot, or throttling; resumes without redoing work.
 
 - Done: legacy tool (`tools/`), phase-1 package core (CLI, pipeline with resume, guard, CPU/DirectML
   engines, benchmark, reports, presets/branding).
-- In progress: Kaggle backend, git/GitHub private repo, launchers.
+- In progress: Kaggle backend. Public repo (MIT) since 2026-12-27; README in English + `README.id.md`.
 - Later phases: local GUI (bilingual, browser + desktop window), interpolation (RIFE), stabilisation,
   face restoration (same-person only), scratch repair, photo mode, watermark removal.
 

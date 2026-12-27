@@ -50,7 +50,7 @@ Last updated: 2026-12-25 (rounds 1–4 answered, benchmarks measured).
 | Q5 | Autonomy | Automatic for safe actions (throttle, pause, pick local device). **Ask first** for: using Kaggle GPU quota, uploading a video, deleting anything. Ask once at job start. |
 | Q6/Q14 | Kaggle data retention | Upload as **private** dataset; **auto-delete from Kaggle** after the result is downloaded; always keep the local copy (owner publishes later). Models stored once as a private Kaggle dataset. |
 | Q7/Q17 | Secrets | Kaggle API credentials in project `.env` (gitignored). Commit only `.env.example` documenting each variable and how to obtain it. Never print secret values in logs/GUI. Keep `.gitignore` focused on what matters (secrets, media, models, work dirs). |
-| Q8/Q16 | Version control | git + **private** GitHub repo `arahin-pulih` (created as `restore-studio`, renamed 2026-12-25) under `ZekkCode`. |
+| Q8/Q16 | Version control | git + GitHub repo `ZekkCode/arahin-pulih` (created private as `restore-studio`, renamed 2026-12-25; made **public under MIT** by the owner on 2026-12-27). |
 | Q9 | Agent docs | `AGENTS.md` (source of truth, English rules), `CLAUDE.md` pointing to it, `docs/` (decisions/ADR), plus context and security docs. User-facing docs in Indonesian. |
 | Q10 | GUI form | Local web UI first (localhost only). Same UI opened two ways: in a browser and in a desktop app window. |
 | Q11 | Generative features | Opt-in per job, outputs labelled. Watermark area: manual box in GUI; automatic detection only if feasible (optional). Face restoration: owner asked for "replace with that person's real face if possible" → **open, see Q18**. |
