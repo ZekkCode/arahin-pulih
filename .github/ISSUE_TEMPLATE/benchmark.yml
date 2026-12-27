@@ -1,0 +1,19 @@
+name: Benchmark from my machine
+description: Share measured speed so others know what to expect
+labels: [benchmark]
+body:
+  - type: input
+    id: machine
+    attributes:
+      label: CPU, GPU, RAM and OS
+      placeholder: Ryzen 5 PRO 3500U, Vega 8, 30 GB, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Benchmark output
+      description: Run `.\peluncur\_python.bat benchmark "old.mp4"` and paste the result.
+      render: text
+    validations:
+      required: true

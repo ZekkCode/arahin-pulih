@@ -5,21 +5,32 @@ import sys
 from pathlib import Path
 
 
-def folder_font() -> Path:
+# Dipakai di luar Windows kalau font yang diminta tidak terpasang (Georgia/Segoe hanya ada di Windows).
+FONT_PENGGANTI = ("DejaVuSerif-Bold.ttf", "LiberationSerif-Bold.ttf", "DejaVuSans-Bold.ttf",
+                  "LiberationSans-Bold.ttf", "NotoSans-Bold.ttf", "Georgia Bold.ttf", "Arial Bold.ttf")
+
+
+def folder_font() -> list[Path]:
     if sys.platform == "win32":
-        return Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
-    return Path("/usr/share/fonts")
+        return [Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"]
+    if sys.platform == "darwin":
+        return [Path("/System/Library/Fonts"), Path("/Library/Fonts"), Path.home() / "Library/Fonts"]
+    return [Path("/usr/share/fonts"), Path("/usr/local/share/fonts"), Path.home() / ".local/share/fonts"]
 
 
 def cari_font(nama: str) -> Path:
     p = Path(nama)
     if p.is_absolute() and p.exists():
         return p
-    kandidat = [folder_font() / nama] + list(folder_font().rglob(nama))[:1]
-    for k in kandidat:
-        if k.exists():
-            return k
-    raise FileNotFoundError(f"Font tidak ditemukan: {nama}")
+    for n in (nama,) if sys.platform == "win32" else (nama, *FONT_PENGGANTI):
+        for folder in folder_font():
+            for k in [folder / n, *folder.rglob(n)][:2]:
+                if k.exists():
+                    if n != nama:
+                        print(f"Font {nama} tidak ada, memakai {n}.")
+                    return k
+    raise FileNotFoundError(f"Font tidak ditemukan: {nama}. Isi font_judul/font_credit di profil branding "
+                            "dengan path file .ttf yang ada di komputer ini.")
 
 
 def filter_judul(branding: dict | None, folder_kerja: Path, W: int, H: int,

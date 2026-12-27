@@ -8,12 +8,28 @@ Contoh:
   python -m arahin_pulih benchmark "video.mp4"
   python -m arahin_pulih pekerjaan
 Menjalankan perintah 'jalankan' yang sama lagi = melanjutkan pekerjaan yang terhenti.
+
+Every command and option also has an English alias (run, check, jobs, --title, --start, ...):
+  python -m arahin_pulih run "video.mp4" --start 30 --duration 10
 """
 import argparse
 import json
 import sys
 
 from . import __version__, jalur, konfigurasi, model
+
+
+# Nama preset berbahasa Inggris. Nama berkas di preset/ tetap satu, jadi id pekerjaan juga sama.
+ALIAS_PRESET = {
+    "standard": "standar",
+    "vivid": "warna-pekat",
+    "restore-only": "restorasi-saja",
+    "fast": "cepat",
+}
+
+
+def nama_preset(nama: str) -> str:
+    return ALIAS_PRESET.get(nama, nama)
 
 
 def _branding_dari_args(a) -> dict | None:
@@ -107,34 +123,40 @@ def buat_parser():
     ap = argparse.ArgumentParser(prog="arahin-pulih", description="Restorasi video lama: lokal (CPU/GPU) atau Kaggle.")
     sub = ap.add_subparsers(dest="perintah", required=True)
 
-    j = sub.add_parser("jalankan", help="restorasi satu video (atau lanjutkan yang terhenti)")
+    j = sub.add_parser("jalankan", aliases=["run"],
+                       help="restorasi satu video, atau lanjutkan yang terhenti (restore a video, or resume it)")
     j.add_argument("video")
-    j.add_argument("--preset", default="standar")
-    j.add_argument("--branding", help="profil judul dari folder branding/, mis. imp")
-    j.add_argument("--judul", help="judul kustom (menimpa branding)")
-    j.add_argument("--credit", help="credit kustom (menimpa branding)")
-    j.add_argument("--mesin", default="auto", choices=["auto", "cpu", "directml", "cuda", "kaggle"],
-                   help="mesin model warna (kaggle = kirim ke GPU T4 Kaggle)")
+    j.add_argument("--preset", default="standar", type=nama_preset,
+                   help="resep dari folder preset/ (recipe: standard, vivid, restore-only, fast)")
+    j.add_argument("--branding", help="profil judul dari folder branding/, mis. imp (title profile)")
+    j.add_argument("--judul", "--title", help="judul kustom, menimpa branding (custom title)")
+    j.add_argument("--credit", help="credit kustom, menimpa branding (custom credit)")
+    j.add_argument("--mesin", "--engine", default="auto", choices=["auto", "cpu", "directml", "cuda", "kaggle"],
+                   help="mesin model warna, kaggle = kirim ke GPU T4 Kaggle (colour engine)")
     j.add_argument("--ffmpeg", default="auto", choices=["auto", "cpu", "gpu"], help="mode ffmpeg")
-    j.add_argument("--diam", action="store_true", help="mode diam: 2 thread, prioritas sangat rendah")
-    j.add_argument("--potong", action="store_true",
-                   help="buang bar hitam: crop ke area film yang terdeteksi, lalu upscale (jangan dipakai kalau caption ada di bar)")
-    j.add_argument("--mulai", type=float, help="(tes) mulai detik ke-")
-    j.add_argument("--durasi", type=float, help="(tes) proses N detik saja")
-    j.add_argument("--keluaran", help="path file hasil (default: media/hasil/)")
-    j.add_argument("--ya", action="store_true",
-                   help="setujui tanpa ditanya (kaggle: upload + kuota + hapus setelah diunduh; lokal: download model)")
+    j.add_argument("--diam", "--quiet", action="store_true",
+                   help="mode diam: 2 thread, prioritas sangat rendah (quiet mode)")
+    j.add_argument("--potong", "--crop", action="store_true",
+                   help="buang bar hitam: crop ke area film yang terdeteksi, lalu upscale (jangan dipakai kalau caption ada di bar; crop black bars)")
+    j.add_argument("--mulai", "--start", type=float, help="(tes) mulai detik ke- (start second)")
+    j.add_argument("--durasi", "--duration", type=float, help="(tes) proses N detik saja (process N seconds)")
+    j.add_argument("--keluaran", "--output", help="path file hasil, default media/hasil/ (output path)")
+    j.add_argument("--ya", "--yes", action="store_true",
+                   help="setujui tanpa ditanya (kaggle: upload + kuota + hapus setelah diunduh; lokal: download model) (assume yes)")
     j.add_argument("--siapkan-saja", action="store_true", help="(kaggle) siapkan paket saja, tanpa upload")
     j.add_argument("--cloud", action="store_true", help=argparse.SUPPRESS)  # dipakai skrip di Kaggle
     j.set_defaults(fn=cmd_jalankan)
 
-    sub.add_parser("cek", help="cek ffmpeg, mesin GPU, model, sensor, .env").set_defaults(fn=cmd_cek)
-    b = sub.add_parser("benchmark", help="ukur kecepatan CPU vs GPU di mesin ini")
+    sub.add_parser("cek", aliases=["check"],
+                   help="cek ffmpeg, mesin GPU, model, sensor, .env (system check)").set_defaults(fn=cmd_cek)
+    b = sub.add_parser("benchmark", help="ukur kecepatan CPU vs GPU di mesin ini (measure this machine)")
     b.add_argument("video")
     b.set_defaults(fn=cmd_benchmark)
-    sub.add_parser("pekerjaan", help="daftar pekerjaan dan statusnya").set_defaults(fn=cmd_pekerjaan)
-    sub.add_parser("preset", help="daftar preset dan branding").set_defaults(fn=cmd_preset)
-    g = sub.add_parser("gui", help="buka tampilan Arahin Pulih (jendela desktop atau browser)")
+    sub.add_parser("pekerjaan", aliases=["jobs"],
+                   help="daftar pekerjaan dan statusnya (list jobs)").set_defaults(fn=cmd_pekerjaan)
+    sub.add_parser("preset", aliases=["presets"],
+                   help="daftar preset dan branding (list presets)").set_defaults(fn=cmd_preset)
+    g = sub.add_parser("gui", help="buka tampilan Arahin Pulih, jendela desktop atau browser (open the GUI)")
     g.add_argument("--browser", action="store_true", help="buka di browser, bukan jendela desktop")
     g.add_argument("--server-saja", action="store_true", help="jalankan server tanpa membuka jendela")
     g.add_argument("--port", type=int, help="port lokal (default: 8765 atau berikutnya yang kosong)")

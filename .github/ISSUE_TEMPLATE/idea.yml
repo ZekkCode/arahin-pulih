@@ -1,0 +1,10 @@
+name: Idea
+description: Suggest a feature or a preset
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help you, and with what kind of footage?
+    validations:
+      required: true
