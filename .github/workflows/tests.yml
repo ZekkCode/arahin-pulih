@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.13"
       # The tests need neither the 980 MB model nor a video, so the heavy packages are skipped.
-      - run: python -m pip install PyYAML==6.0.5 psutil==7.2.2 numpy==2.5.5 opencv-python==5.1.0.95
+      - run: python -m pip install PyYAML==6.0.5
       - run: python -m unittest discover -s tests -v
         env:
           PYTHONPATH: src
