@@ -54,8 +54,13 @@ class TesJudul(unittest.TestCase):
         self.assertEqual(judul.filter_judul(None, Path("."), 1080, 1920, 0.7, 0), [])
 
     def test_fade_memakai_offset_segmen(self):
+        # Font dummy dengan path absolut: tes tidak boleh bergantung pada font
+        # yang kebetulan terpasang di mesin (arial.ttf hanya ada di Windows,
+        # dan runner Linux belum tentu punya font penggantinya).
         with tempfile.TemporaryDirectory() as d:
-            f = judul.filter_judul({"judul": "Uji", "font_judul": "arial.ttf"}, Path(d), 1080, 1920, 0.7, 20.0)
+            font = Path(d) / "dummy.ttf"
+            font.write_bytes(b"dummy")
+            f = judul.filter_judul({"judul": "Uji", "font_judul": str(font)}, Path(d), 1080, 1920, 0.7, 20.0)
         self.assertTrue(f and "(t+20.000)" in f[0])
 
 
