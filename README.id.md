@@ -57,7 +57,7 @@ dicabut, atau CPU kepanasan, dan warnanya tetap tidak boleh berkedip.
 ## Cara kerja
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Video lama] --> B["ffmpeg<br/>abu-abu, deflicker, denoise"]
     B -->|frame mentah| C["DDColor ONNX<br/>keyframe tiap 8 frame<br/>+ optical flow"]
     C -->|frame mentah| D["ffmpeg<br/>upscale HD Lanczos, sharpen,<br/>judul, x264"]

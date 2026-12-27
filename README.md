@@ -56,7 +56,7 @@ unplugged or running hot, and it must still produce colour that does not flicker
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Old video] --> B["ffmpeg<br/>gray, deflicker, denoise"]
     B -->|raw frames| C["DDColor ONNX<br/>keyframe every 8 frames<br/>+ optical flow"]
     C -->|raw frames| D["ffmpeg<br/>Lanczos HD upscale, sharpen,<br/>title, x264"]
