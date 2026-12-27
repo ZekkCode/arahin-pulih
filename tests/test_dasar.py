@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from arahin_pulih import konfigurasi
+from arahin_pulih import cli, konfigurasi
 from arahin_pulih.langkah import judul
 from arahin_pulih.mesin import ffmpeg as ff
 
@@ -31,6 +31,22 @@ class TesKonfigurasi(unittest.TestCase):
         a = konfigurasi.batas_aman()
         for k in ("suhu_jeda_c", "suhu_lanjut_c", "maks_thread", "hanya_saat_dicas", "ambang_throttle_persen"):
             self.assertIn(k, a)
+
+
+class TesAliasInggris(unittest.TestCase):
+    def test_perintah_inggris_sama_dengan_indonesia(self):
+        p = cli.buat_parser()
+        id_ = vars(p.parse_args(["jalankan", "a.mp4", "--preset", "warna-pekat", "--judul", "X", "--mesin", "cpu",
+                                 "--mulai", "3", "--durasi", "4", "--keluaran", "b.mp4", "--potong", "--diam", "--ya"]))
+        en = vars(p.parse_args(["run", "a.mp4", "--preset", "vivid", "--title", "X", "--engine", "cpu",
+                                "--start", "3", "--duration", "4", "--output", "b.mp4", "--crop", "--quiet", "--yes"]))
+        id_.pop("perintah"), en.pop("perintah")
+        self.assertEqual(id_, en)
+
+    def test_alias_preset_menunjuk_berkas_yang_ada(self):
+        ada = konfigurasi.daftar_nama(ROOT / "preset")
+        for tujuan in cli.ALIAS_PRESET.values():
+            self.assertIn(tujuan, ada)
 
 
 class TesJudul(unittest.TestCase):

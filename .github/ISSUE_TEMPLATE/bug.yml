@@ -1,0 +1,24 @@
+name: Bug report
+description: Something failed or the result looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you ran, what you expected, and what you got. Paste the error if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of the system check
+      description: Run `.\peluncur\_python.bat check`. It never prints secrets, but it does show folder paths, so remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: video
+    attributes:
+      label: About the video
+      description: Resolution, length, and whether it has black bars or captions.

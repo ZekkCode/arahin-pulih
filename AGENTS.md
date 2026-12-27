@@ -54,7 +54,8 @@ Automatic (no question): throttling, pausing, choosing a local engine, writing i
 - Python 3.11+ (dev machine runs 3.13). Package in `src/arahin_pulih/`, run with
   `PYTHONPATH=src python -m arahin_pulih …` or the launchers in `peluncur/`.
 - **Naming:** user-facing names (folders, files, CLI subcommands/options, logs, reports, YAML
-  keys) in **Indonesian**. Python identifiers follow the existing module (mostly Indonesian
+  keys) in **Indonesian**. CLI commands and options also carry an English alias (`cli.py`); add one
+  when you add an option. Python identifiers follow the existing module (mostly Indonesian
   nouns/verbs, e.g. `Pekerjaan.jalankan`); keep a module consistent with itself. Comments Indonesian.
 - Settings live in YAML (`pengaturan/`, `preset/`, `branding/`), never hard-coded. Titles are
   never hard-coded; they come from a branding profile or per-job options (Q13).

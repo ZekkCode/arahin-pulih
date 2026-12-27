@@ -9,6 +9,7 @@
 Denoise, deflicker, AI colourisation, HD upscale and titles in one resumable pipeline that
 looks after your laptop while it works. No paid web service, no upload, no NVIDIA GPU required.
 
+[![Tests](https://github.com/ZekkCode/arahin-pulih/actions/workflows/tests.yml/badge.svg)](https://github.com/ZekkCode/arahin-pulih/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f7d4f.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3572A5.svg)](requirements.txt)
 [![Platform: Windows](https://img.shields.io/badge/tested%20on-Windows%2011-0a5a9c.svg)](#quick-start-windows)
@@ -96,28 +97,29 @@ The result is written to `media\hasil\<name> - restored.mp4`. Your source video 
 ## Command line
 
 ```powershell
-.\peluncur\_python.bat jalankan "old.mp4"                              # restore one video
-.\peluncur\_python.bat jalankan "old.mp4" --mulai 30 --durasi 5        # try 5 seconds first
-.\peluncur\_python.bat jalankan "old.mp4" --potong                     # crop letterbox bars
-.\peluncur\_python.bat jalankan "old.mp4" --preset warna-pekat         # richer colour
-.\peluncur\_python.bat jalankan "old.mp4" --judul "Surabaya 1930" --credit "fb @YourPage"
-.\peluncur\_python.bat gui                                             # open the GUI
-.\peluncur\_python.bat cek                                             # check ffmpeg, GPU, model, sensors
-.\peluncur\_python.bat benchmark "old.mp4"                             # measure CPU vs GPU here
+.\peluncur\_python.bat run "old.mp4"                              # restore one video
+.\peluncur\_python.bat run "old.mp4" --start 30 --duration 5       # try 5 seconds first
+.\peluncur\_python.bat run "old.mp4" --crop                        # crop letterbox bars
+.\peluncur\_python.bat run "old.mp4" --preset vivid                # richer colour
+.\peluncur\_python.bat run "old.mp4" --title "Surabaya 1930" --credit "fb @YourPage"
+.\peluncur\_python.bat gui                                         # open the GUI
+.\peluncur\_python.bat check                                       # check ffmpeg, GPU, model, sensors
+.\peluncur\_python.bat benchmark "old.mp4"                         # measure CPU vs GPU here
 ```
 
-The commands and options are in Indonesian (`jalankan` = run, `potong` = crop, `judul` = title).
+The original command names are Indonesian (`jalankan`, `cek`, `pekerjaan`). Both languages work and
+can be mixed.
 
-| Option | Meaning |
-|---|---|
-| `--preset standar\|warna-pekat\|restorasi-saja\|cepat` | recipe from `preset/`: standard, richer colour, restore without colour, fast preview |
-| `--branding <profile>` | title profile from `branding/` |
-| `--judul`, `--credit` | one-off title and credit text |
-| `--mesin auto\|cpu\|directml\|cuda\|kaggle` | colour engine |
-| `--ffmpeg auto\|cpu\|gpu` | engine for denoise, upscale and encode |
-| `--potong` | crop to the detected film area before upscaling |
-| `--diam` | quiet mode: 2 threads, idle priority |
-| `--keluaran path.mp4` | output path |
+| Option | Indonesian name | Meaning |
+|---|---|---|
+| `--preset standard\|vivid\|restore-only\|fast` | `standar\|warna-pekat\|restorasi-saja\|cepat` | recipe from `preset/`: standard, richer colour, restore without colour, fast preview |
+| `--branding <profile>` | same | title profile from `branding/` |
+| `--title`, `--credit` | `--judul`, `--credit` | one-off title and credit text |
+| `--engine auto\|cpu\|directml\|cuda\|kaggle` | `--mesin` | colour engine |
+| `--ffmpeg auto\|cpu\|gpu` | same | engine for denoise, upscale and encode |
+| `--crop` | `--potong` | crop to the detected film area before upscaling |
+| `--quiet` | `--diam` | quiet mode: 2 threads, idle priority |
+| `--output path.mp4` | `--keluaran` | output path |
 
 Safety limits live in `pengaturan/batas-aman.yaml`.
 
@@ -161,11 +163,12 @@ Planned (not implemented yet):
 ## Contributing
 
 Issues and pull requests are welcome, especially Linux/macOS testing, new presets and the
-roadmap items above. Read [AGENTS.md](AGENTS.md) first: it holds the project rules for humans and
+roadmap items above. Start with [CONTRIBUTING.md](CONTRIBUTING.md) or pick a
+[good first issue](https://github.com/ZekkCode/arahin-pulih/labels/good%20first%20issue). [AGENTS.md](AGENTS.md) holds the project rules for humans and
 AI coding agents alike (measured claims only, resumable jobs, never touch source videos).
 [SECURITY.md](SECURITY.md) covers secrets and data handling.
 
-User-facing names (CLI, folders, YAML keys, logs) are in Indonesian by design.
+Folders, YAML keys and logs are in Indonesian by design. The command line accepts both languages.
 
 ## Acknowledgements
 

@@ -104,6 +104,8 @@ pekerjaan lanjut dari segmen terakhir.
 
 ## Perintah terminal
 
+Perintah dan opsi juga punya nama Inggris, misalnya `run`, `check`, `--title`, dan `--crop`.
+
 ```powershell
 .\peluncur\_python.bat jalankan "lama.mp4"                              # restorasi satu video
 .\peluncur\_python.bat jalankan "lama.mp4" --mulai 30 --durasi 5        # tes 5 detik dulu
